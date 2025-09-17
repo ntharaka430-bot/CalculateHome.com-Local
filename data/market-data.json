@@ -1,0 +1,185 @@
+{
+  "lastUpdated": "2025-01-17",
+  "mortgageRates": {
+    "30year": {
+      "rate": 7.25,
+      "updated": "2025-01-17"
+    },
+    "15year": {
+      "rate": 6.75,
+      "updated": "2025-01-17"
+    },
+    "arm": {
+      "rate": 6.85,
+      "updated": "2025-01-17"
+    }
+  },
+  "regionalData": {
+    "national": {
+      "averageCapRate": 6.2,
+      "averageRentPricePerSqFt": 1.65,
+      "averagePropertyTaxRate": 1.08
+    },
+    "regions": {
+      "northeast": {
+        "averageCapRate": 5.8,
+        "averageRentPricePerSqFt": 2.15,
+        "averagePropertyTaxRate": 1.35
+      },
+      "southeast": {
+        "averageCapRate": 7.1,
+        "averageRentPricePerSqFt": 1.25,
+        "averagePropertyTaxRate": 0.85
+      },
+      "midwest": {
+        "averageCapRate": 6.8,
+        "averageRentPricePerSqFt": 1.15,
+        "averagePropertyTaxRate": 1.15
+      },
+      "southwest": {
+        "averageCapRate": 5.9,
+        "averageRentPricePerSqFt": 1.45,
+        "averagePropertyTaxRate": 0.95
+      },
+      "west": {
+        "averageCapRate": 4.8,
+        "averageRentPricePerSqFt": 2.85,
+        "averagePropertyTaxRate": 0.75
+      }
+    }
+  },
+  "marketData": {
+    "cities": {
+      "atlanta": {
+        "name": "Atlanta, GA",
+        "averageCapRate": 7.2,
+        "averageRent": 1650,
+        "averagePropertyPrice": 385000,
+        "propertyTaxRate": 0.89,
+        "marketTrend": "stable"
+      },
+      "austin": {
+        "name": "Austin, TX",
+        "averageCapRate": 5.8,
+        "averageRent": 2100,
+        "averagePropertyPrice": 485000,
+        "propertyTaxRate": 1.85,
+        "marketTrend": "growing"
+      },
+      "charlotte": {
+        "name": "Charlotte, NC",
+        "averageCapRate": 6.9,
+        "averageRent": 1550,
+        "averagePropertyPrice": 295000,
+        "propertyTaxRate": 0.95,
+        "marketTrend": "growing"
+      },
+      "chicago": {
+        "name": "Chicago, IL",
+        "averageCapRate": 6.5,
+        "averageRent": 2200,
+        "averagePropertyPrice": 325000,
+        "propertyTaxRate": 2.15,
+        "marketTrend": "stable"
+      },
+      "dallas": {
+        "name": "Dallas, TX",
+        "averageCapRate": 6.1,
+        "averageRent": 1850,
+        "averagePropertyPrice": 385000,
+        "propertyTaxRate": 1.95,
+        "marketTrend": "growing"
+      },
+      "denver": {
+        "name": "Denver, CO",
+        "averageCapRate": 5.2,
+        "averageRent": 2250,
+        "averagePropertyPrice": 525000,
+        "propertyTaxRate": 0.55,
+        "marketTrend": "cooling"
+      },
+      "jacksonville": {
+        "name": "Jacksonville, FL",
+        "averageCapRate": 7.8,
+        "averageRent": 1450,
+        "averagePropertyPrice": 245000,
+        "propertyTaxRate": 0.85,
+        "marketTrend": "growing"
+      },
+      "kansas-city": {
+        "name": "Kansas City, MO",
+        "averageCapRate": 8.1,
+        "averageRent": 1250,
+        "averagePropertyPrice": 185000,
+        "propertyTaxRate": 1.25,
+        "marketTrend": "stable"
+      },
+      "memphis": {
+        "name": "Memphis, TN",
+        "averageCapRate": 9.2,
+        "averageRent": 1150,
+        "averagePropertyPrice": 145000,
+        "propertyTaxRate": 0.95,
+        "marketTrend": "stable"
+      },
+      "nashville": {
+        "name": "Nashville, TN",
+        "averageCapRate": 6.3,
+        "averageRent": 1750,
+        "averagePropertyPrice": 385000,
+        "propertyTaxRate": 0.75,
+        "marketTrend": "growing"
+      },
+      "phoenix": {
+        "name": "Phoenix, AZ",
+        "averageCapRate": 5.9,
+        "averageRent": 1650,
+        "averagePropertyPrice": 425000,
+        "propertyTaxRate": 0.65,
+        "marketTrend": "stable"
+      },
+      "raleigh": {
+        "name": "Raleigh, NC",
+        "averageCapRate": 6.7,
+        "averageRent": 1650,
+        "averagePropertyPrice": 325000,
+        "propertyTaxRate": 0.85,
+        "marketTrend": "growing"
+      },
+      "tampa": {
+        "name": "Tampa, FL",
+        "averageCapRate": 6.8,
+        "averageRent": 1850,
+        "averagePropertyPrice": 385000,
+        "propertyTaxRate": 0.95,
+        "marketTrend": "stable"
+      }
+    }
+  },
+  "benchmarks": {
+    "capRate": {
+      "excellent": 8.0,
+      "good": 6.0,
+      "fair": 4.0,
+      "poor": 0
+    },
+    "cashOnCashReturn": {
+      "excellent": 12.0,
+      "good": 8.0,
+      "fair": 4.0,
+      "poor": 0
+    },
+    "dscr": {
+      "excellent": 1.5,
+      "good": 1.25,
+      "fair": 1.0,
+      "poor": 0.8
+    },
+    "vacancyRate": {
+      "low": 5.0,
+      "average": 8.0,
+      "high": 12.0,
+      "veryHigh": 20.0
+    }
+  }
+}

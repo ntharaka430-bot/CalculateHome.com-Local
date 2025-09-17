@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Flow Calculator - Rental Property Analysis | CalculateHome.com</title>
+    <meta name="description" content="Calculate monthly and annual cash flow for rental properties. Comprehensive analysis including vacancy rates, expenses, and debt service. Free real estate investment tool.">
+    <meta name="keywords" content="cash flow calculator, rental property calculator, real estate cash flow, property investment analysis, monthly cash flow">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Cash Flow Calculator - Rental Property Analysis">
+    <meta property="og:description" content="Calculate cash flow for rental properties with our comprehensive calculator. Factor in all expenses and vacancy rates for accurate projections.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calculatehome.com/calculators/cash-flow-calculator.html">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cash Flow Calculator",
+      "description": "Calculate monthly and annual cash flow for rental property investments",
+      "url": "https://calculatehome.com/calculators/cash-flow-calculator.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container" style="padding: 1rem 0;">
+        <nav aria-label="breadcrumb">
+            <ol style="display: flex; list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+                <li><a href="../index.html" style="color: var(--accent-blue); text-decoration: none;">Home</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li><a href="index.html" style="color: var(--accent-blue); text-decoration: none;">Calculators</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li>Cash Flow Calculator</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 2rem 0;">
+        <div class="calculator-container">
+            <!-- Header -->
+            <div class="calculator-header">
+                <h1 class="calculator-title">Cash Flow Calculator</h1>
+                <p class="calculator-description">
+                    Calculate monthly and annual cash flow for rental properties. This comprehensive calculator factors in rental income, vacancy rates, operating expenses, and debt service to give you accurate cash flow projections for your investment property.
+                </p>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="calculator-body">
+                <div class="calculator-layout">
+                    <!-- Input Section -->
+                    <div class="calculator-inputs">
+                        <div class="results-header">
+                            <h3 class="results-title">Property Income & Expenses</h3>
+                            <p class="results-subtitle">Enter your rental property details for cash flow analysis</p>
+                        </div>
+
+                        <!-- Rental Income Section -->
+                        <div class="card" style="margin-bottom: 2rem; background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">Rental Income</h4>
+                            </div>
+                            <div class="card-body">
+                                <!-- Monthly Rent -->
+                                <div class="input-group">
+                                    <label class="input-label" for="monthlyRent">Monthly Rent</label>
+                                    <p class="input-description">Gross monthly rental income</p>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="monthlyRent" 
+                                               class="input-field" 
+                                               placeholder="2500"
+                                               min="0"
+                                               max="50000"
+                                               step="50">
+                                    </div>
+                                    <div class="field-error" id="monthlyRentError">Please enter a valid monthly rent</div>
+                                </div>
+
+                                <!-- Vacancy Rate -->
+                                <div class="input-group">
+                                    <label class="input-label" for="vacancyRate">Vacancy Rate</label>
+                                    <p class="input-description">Expected vacancy percentage (typically 5-10%)</p>
+                                    <div class="input-percentage">
+                                        <input type="number" 
+                                               id="vacancyRate" 
+                                               class="input-field" 
+                                               placeholder="8"
+                                               min="0"
+                                               max="50"
+                                               step="0.5">
+                                    </div>
+                                    <div class="slider-container">
+                                        <input type="range" 
+                                               id="vacancyRateSlider"
+                                               class="slider" 
+                                               min="0" 
+                                               max="20" 
+                                               value="8" 
+                                               step="0.5">
+                                        <div class="slider-labels">
+                                            <span>0%</span>
+                                            <span>20%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Operating Expenses Section -->
+                        <div class="card" style="margin-bottom: 2rem; background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">Annual Operating Expenses</h4>
+                            </div>
+                            <div class="card-body">
+                                <!-- Property Taxes -->
+                                <div class="input-group">
+                                    <label class="input-label" for="propertyTaxes">Property Taxes</label>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="propertyTaxes" 
+                                               class="input-field" 
+                                               placeholder="6000"
+                                               min="0"
+                                               max="100000"
+                                               step="100">
+                                    </div>
+                                </div>
+
+                                <!-- Insurance -->
+                                <div class="input-group">
+                                    <label class="input-label" for="insurance">Insurance</label>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="insurance" 
+                                               class="input-field" 
+                                               placeholder="1200"
+                                               min="0"
+                                               max="25000"
+                                               step="50">
+                                    </div>
+                                </div>
+
+                                <!-- Maintenance & Repairs -->
+                                <div class="input-group">
+                                    <label class="input-label" for="maintenance">Maintenance & Repairs</label>
+                                    <p class="input-description">Annual maintenance, repairs, and capital improvements</p>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="maintenance" 
+                                               class="input-field" 
+                                               placeholder="3000"
+                                               min="0"
+                                               max="50000"
+                                               step="100">
+                                    </div>
+                                </div>
+
+                                <!-- Property Management -->
+                                <div class="input-group">
+                                    <label class="input-label" for="propertyManagement">Property Management</label>
+                                    <p class="input-description">Monthly property management fees</p>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="propertyManagement" 
+                                               class="input-field" 
+                                               placeholder="200"
+                                               min="0"
+                                               max="5000"
+                                               step="25">
+                                    </div>
+                                </div>
+
+                                <!-- Other Monthly Expenses -->
+                                <div class="input-group">
+                                    <label class="input-label" for="otherExpenses">Other Monthly Expenses</label>
+                                    <p class="input-description">HOA fees, utilities, lawn care, etc.</p>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="otherExpenses" 
+                                               class="input-field" 
+                                               placeholder="150"
+                                               min="0"
+                                               max="5000"
+                                               step="25">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Debt Service Section -->
+                        <div class="card" style="background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">Debt Service</h4>
+                            </div>
+                            <div class="card-body">
+                                <!-- Mortgage Payment -->
+                                <div class="input-group">
+                                    <label class="input-label" for="mortgagePayment">Monthly Mortgage Payment</label>
+                                    <p class="input-description">Principal and interest payment (PITI if including taxes/insurance above)</p>
+                                    <div class="input-addon" data-addon="$">
+                                        <input type="number" 
+                                               id="mortgagePayment" 
+                                               class="input-field" 
+                                               placeholder="1800"
+                                               min="0"
+                                               max="20000"
+                                               step="50">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="calculator-results">
+                        <div class="results-header">
+                            <h3 class="results-title">Cash Flow Analysis</h3>
+                            <p class="results-subtitle">Your rental property cash flow breakdown</p>
+                        </div>
+
+                        <!-- Effective Monthly Income -->
+                        <div class="result-item">
+                            <div class="result-label">Effective Monthly Income</div>
+                            <div class="result-value" id="effectiveIncomeResult">$0</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                After vacancy allowance
+                            </div>
+                        </div>
+
+                        <!-- Total Monthly Expenses -->
+                        <div class="result-item">
+                            <div class="result-label">Total Monthly Expenses</div>
+                            <div class="result-value" id="monthlyExpensesResult">$0</div>
+                        </div>
+
+                        <!-- Monthly Cash Flow -->
+                        <div class="result-item" style="border-left-color: var(--success-green);">
+                            <div class="result-label">Monthly Cash Flow</div>
+                            <div class="result-value" id="monthlyCashFlowResult">$0</div>
+                        </div>
+
+                        <!-- Annual Cash Flow -->
+                        <div class="result-item">
+                            <div class="result-label">Annual Cash Flow</div>
+                            <div class="result-value" id="annualCashFlowResult">$0</div>
+                        </div>
+
+                        <!-- Cash Flow Analysis -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--surface);">
+                            <div class="card-header">
+                                <h4 class="card-title">Cash Flow Analysis</h4>
+                            </div>
+                            <div class="card-body">
+                                <div id="cashFlowAnalysis" class="text-secondary">
+                                    Enter property details to see cash flow analysis and recommendations.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expense Breakdown -->
+                        <div class="breakdown-container" style="margin-top: 1.5rem; background-color: var(--background); border: 1px solid var(--border-gray); border-radius: var(--radius-lg); padding: var(--spacing-lg);">
+                            <h4 class="breakdown-title">Monthly Expense Breakdown</h4>
+                            <table class="breakdown-table">
+                                <tbody>
+                                    <tr>
+                                        <td>Property Taxes</td>
+                                        <td class="amount" id="monthlyTaxes">$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Insurance</td>
+                                        <td class="amount" id="monthlyInsurance">$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Maintenance</td>
+                                        <td class="amount" id="monthlyMaintenance">$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Property Management</td>
+                                        <td class="amount" id="monthlyManagement">$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Other Expenses</td>
+                                        <td class="amount" id="monthlyOther">$0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mortgage Payment</td>
+                                        <td class="amount" id="monthlyMortgage">$0</td>
+                                    </tr>
+                                    <tr style="border-top: 2px solid var(--border-gray); font-weight: var(--font-weight-semibold);">
+                                        <td>Total Monthly Expenses</td>
+                                        <td class="amount" id="totalMonthlyExpenses">$0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Cash Flow Projection -->
+                        <div class="comparison-container" style="background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <h4 class="comparison-title">Annual Projections</h4>
+                            <div class="comparison-grid">
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Gross Income</div>
+                                    <div class="comparison-value" id="annualGrossIncome">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Effective Income</div>
+                                    <div class="comparison-value" id="annualEffectiveIncome">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Total Expenses</div>
+                                    <div class="comparison-value" id="annualTotalExpenses">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Net Cash Flow</div>
+                                    <div class="comparison-value" id="annualNetCashFlow">$0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="calculator-actions">
+                    <button type="button" class="btn btn-primary action-btn" onclick="resetCalculator()">
+                        Reset Calculator
+                    </button>
+                    <button type="button" class="btn btn-secondary action-btn" onclick="printResults()">
+                        Print Results
+                    </button>
+                    <button type="button" class="btn btn-success action-btn" onclick="saveCalculation()">
+                        Save Calculation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <section class="education-section" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Understanding Cash Flow Analysis</h2>
+                    <p class="card-subtitle">Essential knowledge for rental property investing</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h3>What is Cash Flow?</h3>
+                            <p>Cash flow is the amount of money left over each month after all expenses are paid. It's calculated by subtracting all operating expenses and debt service from your effective rental income (gross income minus vacancy allowance).</p>
+                            
+                            <h4>Formula:</h4>
+                            <div class="card" style="background-color: var(--surface); padding: 1rem; margin: 1rem 0;">
+                                <strong>Cash Flow = Effective Rental Income - Total Monthly Expenses</strong>
+                            </div>
+
+                            <h4>Key Components:</h4>
+                            <ul>
+                                <li><strong>Gross Rental Income:</strong> Total rent collected</li>
+                                <li><strong>Vacancy Allowance:</strong> Income lost due to vacancies</li>
+                                <li><strong>Operating Expenses:</strong> Property taxes, insurance, maintenance</li>
+                                <li><strong>Debt Service:</strong> Mortgage principal and interest</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Cash Flow Interpretation</h3>
+                            <p>Understanding what different cash flow results mean for your investment:</p>
+                            
+                            <div class="result-item" style="background-color: #dcfce7; border-left-color: var(--success-green);">
+                                <div class="result-label" style="color: #166534;">Positive Cash Flow ($200+)</div>
+                                <div style="color: #166534; font-size: 0.9rem;">Property generates monthly income after all expenses</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #fef3c7; border-left-color: var(--warning-yellow);">
+                                <div class="result-label" style="color: #92400e;">Break-Even ($0 to $200)</div>
+                                <div style="color: #92400e; font-size: 0.9rem;">Property covers expenses with minimal profit</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #fee2e2; border-left-color: var(--error-red);">
+                                <div class="result-label" style="color: #991b1b;">Negative Cash Flow</div>
+                                <div style="color: #991b1b; font-size: 0.9rem;">You pay monthly to own the property</div>
+                            </div>
+
+                            <h4>Tips for Improving Cash Flow:</h4>
+                            <ul>
+                                <li>Increase rent to market rates</li>
+                                <li>Reduce vacancy through better marketing</li>
+                                <li>Optimize operating expenses</li>
+                                <li>Consider refinancing to lower payments</li>
+                                <li>Add value through improvements</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Calculators -->
+        <section class="related-calculators" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Related Investment Calculators</h2>
+                    <p class="card-subtitle">Complete your investment analysis</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cap Rate Calculator</h4>
+                                <p style="font-size: 0.9rem;">Calculate capitalization rates</p>
+                                <a href="cap-rate-calculator.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cash-on-Cash Return</h4>
+                                <p style="font-size: 0.9rem;">Measure return on invested capital</p>
+                                <a href="cash-on-cash-return.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Rental Investment</h4>
+                                <p style="font-size: 0.9rem;">Comprehensive property analysis</p>
+                                <a href="rental-investment.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <div class="grid grid-4">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="rental-investment.html" style="color: #d1d5db; text-decoration: none;">Rental Investment</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Guide</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <p style="color: #d1d5db;">Professional cash flow analysis for rental property investments and real estate portfolio management.</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center; margin-top: 2rem;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        // Initialize cash flow calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCashFlowCalculator();
+            
+            // Sync vacancy rate slider with input
+            const vacancyInput = document.getElementById('vacancyRate');
+            const vacancySlider = document.getElementById('vacancyRateSlider');
+            
+            if (vacancyInput && vacancySlider) {
+                vacancySlider.addEventListener('input', function() {
+                    vacancyInput.value = this.value;
+                    vacancyInput.dispatchEvent(new Event('input'));
+                });
+                
+                vacancyInput.addEventListener('input', function() {
+                    vacancySlider.value = this.value;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

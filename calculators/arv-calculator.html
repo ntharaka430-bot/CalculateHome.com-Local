@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARV Calculator - After Repair Value Analysis | CalculateHome.com</title>
+    <meta name="description" content="Calculate After Repair Value (ARV) for fix and flip real estate investments. Essential tool for house flipping and rehab projects.">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Calculator Header -->
+    <section class="calculator-header bg-surface" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="text-center">
+                <h1>ARV Calculator</h1>
+                <p class="calculator-subtitle">Calculate After Repair Value for Fix & Flip Projects</p>
+                <div class="calculator-badges">
+                    <span class="badge">Fix & Flip</span>
+                    <span class="badge">House Flipping</span>
+                    <span class="badge">Rehab Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Content -->
+    <section class="calculator-content" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- Calculator Form -->
+                <div class="calculator-form">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Property Details</h2>
+                            <p>Enter comparable sales data to estimate ARV</p>
+                        </div>
+                        <div class="card-body">
+                            <form class="form" id="arvCalculatorForm">
+                                <!-- Property Information -->
+                                <div class="form-section">
+                                    <h3>Subject Property</h3>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label for="squareFootage" class="form-label">Square Footage</label>
+                                            <input type="number" id="squareFootage" class="form-input" placeholder="1500" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="bedrooms" class="form-label">Bedrooms</label>
+                                            <input type="number" id="bedrooms" class="form-input" placeholder="3" step="1" min="1">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="bathrooms" class="form-label">Bathrooms</label>
+                                            <input type="number" id="bathrooms" class="form-input" placeholder="2" step="0.5" min="1">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="yearBuilt" class="form-label">Year Built</label>
+                                            <input type="number" id="yearBuilt" class="form-input" placeholder="1990" step="1" min="1900">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Comparable Sales -->
+                                <div class="form-section">
+                                    <h3>Comparable Sales (Comps)</h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Enter recent sales of similar properties within 1 mile and 6 months</p>
+                                    
+                                    <div id="compsContainer">
+                                        <!-- Comp 1 -->
+                                        <div class="comp-group card" style="padding: 1rem; margin-bottom: 1rem;">
+                                            <h4>Comparable #1</h4>
+                                            <div class="grid grid-3">
+                                                <div class="form-group">
+                                                    <label class="form-label">Sale Price</label>
+                                                    <input type="number" class="form-input comp-price" placeholder="250000" step="1000">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Square Feet</label>
+                                                    <input type="number" class="form-input comp-sqft" placeholder="1400" step="100">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Price per Sq Ft</label>
+                                                    <input type="text" class="form-input comp-psf" readonly style="background: var(--surface);">
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-2">
+                                                <div class="form-group">
+                                                    <label class="form-label">Bedrooms</label>
+                                                    <input type="number" class="form-input comp-beds" placeholder="3" step="1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Bathrooms</label>
+                                                    <input type="number" class="form-input comp-baths" placeholder="2" step="0.5">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Comp 2 -->
+                                        <div class="comp-group card" style="padding: 1rem; margin-bottom: 1rem;">
+                                            <h4>Comparable #2</h4>
+                                            <div class="grid grid-3">
+                                                <div class="form-group">
+                                                    <label class="form-label">Sale Price</label>
+                                                    <input type="number" class="form-input comp-price" placeholder="260000" step="1000">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Square Feet</label>
+                                                    <input type="number" class="form-input comp-sqft" placeholder="1500" step="100">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Price per Sq Ft</label>
+                                                    <input type="text" class="form-input comp-psf" readonly style="background: var(--surface);">
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-2">
+                                                <div class="form-group">
+                                                    <label class="form-label">Bedrooms</label>
+                                                    <input type="number" class="form-input comp-beds" placeholder="3" step="1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Bathrooms</label>
+                                                    <input type="number" class="form-input comp-baths" placeholder="2" step="0.5">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Comp 3 -->
+                                        <div class="comp-group card" style="padding: 1rem; margin-bottom: 1rem;">
+                                            <h4>Comparable #3</h4>
+                                            <div class="grid grid-3">
+                                                <div class="form-group">
+                                                    <label class="form-label">Sale Price</label>
+                                                    <input type="number" class="form-input comp-price" placeholder="255000" step="1000">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Square Feet</label>
+                                                    <input type="number" class="form-input comp-sqft" placeholder="1450" step="100">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Price per Sq Ft</label>
+                                                    <input type="text" class="form-input comp-psf" readonly style="background: var(--surface);">
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-2">
+                                                <div class="form-group">
+                                                    <label class="form-label">Bedrooms</label>
+                                                    <input type="number" class="form-input comp-beds" placeholder="3" step="1">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="form-label">Bathrooms</label>
+                                                    <input type="number" class="form-input comp-baths" placeholder="2" step="0.5">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Adjustments -->
+                                <div class="form-section">
+                                    <h3>Condition & Feature Adjustments</h3>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label for="conditionAdjustment" class="form-label">Condition Adjustment (%)</label>
+                                            <input type="number" id="conditionAdjustment" class="form-input" placeholder="0" step="1" min="-50" max="50">
+                                            <small class="form-help">Positive for superior condition, negative for inferior</small>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="locationAdjustment" class="form-label">Location Adjustment (%)</label>
+                                            <input type="number" id="locationAdjustment" class="form-input" placeholder="0" step="1" min="-50" max="50">
+                                            <small class="form-help">Positive for better location, negative for worse</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-lg" onclick="calculateARV()" style="width: 100%;">
+                                    Calculate ARV
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="calculator-results">
+                    <div class="card" id="resultsCard" style="display: none;">
+                        <div class="card-header">
+                            <h2>ARV Analysis Results</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="result-section">
+                                <div class="result-main">
+                                    <div class="result-value" id="arvResult">$0</div>
+                                    <div class="result-label">Estimated After Repair Value</div>
+                                </div>
+                                <div class="result-secondary">
+                                    <div id="psfResult">$0 per sq ft</div>
+                                </div>
+                            </div>
+
+                            <div class="result-breakdown">
+                                <h3>Calculation Breakdown</h3>
+                                <div class="breakdown-item">
+                                    <span>Average Comp Price per Sq Ft:</span>
+                                    <span id="breakdown-avg-psf">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Subject Property Sq Ft:</span>
+                                    <span id="breakdown-subject-sqft">0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Base Value (PSF × Sq Ft):</span>
+                                    <span id="breakdown-base-value">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Condition Adjustment:</span>
+                                    <span id="breakdown-condition-adj">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Location Adjustment:</span>
+                                    <span id="breakdown-location-adj">$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item total">
+                                    <span>Estimated ARV:</span>
+                                    <span id="breakdown-final-arv">$0</span>
+                                </div>
+                            </div>
+
+                            <div class="comp-analysis">
+                                <h3>Comparable Analysis</h3>
+                                <div id="compAnalysis">
+                                    <p>Enter comparable sales data to see detailed analysis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARV Guide -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Understanding ARV</h3>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>After Repair Value (ARV)</strong> is the estimated market value of a property after all planned improvements and repairs are completed.</p>
+                            
+                            <h4>Key Considerations:</h4>
+                            <ul>
+                                <li><strong>Recent Comps:</strong> Use sales within 6 months and 1 mile</li>
+                                <li><strong>Similar Properties:</strong> Match bed/bath count and size</li>
+                                <li><strong>Condition Adjustments:</strong> Account for property differences</li>
+                                <li><strong>Market Trends:</strong> Consider current market direction</li>
+                            </ul>
+                            
+                            <h4>ARV Best Practices:</h4>
+                            <ul>
+                                <li>Use 3+ comparable sales for accuracy</li>
+                                <li>Get professional appraisal for large projects</li>
+                                <li>Conservative estimates reduce risk</li>
+                                <li>Update ARV if comps become stale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Calculators -->
+    <section class="related-calculators bg-surface" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="text-center mb-4">Related Calculators</h2>
+            <div class="grid grid-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>70% Rule Calculator</h3>
+                        <p>Quick fix and flip deal evaluation using the 70% rule.</p>
+                        <a href="70-percent-rule.html" class="btn btn-primary">Calculate 70% Rule</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cash Flow Calculator</h3>
+                        <p>Analyze rental income potential after fix and flip.</p>
+                        <a href="cash-flow-calculator.html" class="btn btn-primary">Calculate Cash Flow</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cap Rate Calculator</h3>
+                        <p>Evaluate the property as a long-term rental investment.</p>
+                        <a href="cap-rate-calculator.html" class="btn btn-primary">Calculate Cap Rate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 3rem 0 1rem;">
+        <div class="container">
+            <div class="grid grid-4" style="margin-bottom: 2rem;">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="arv-calculator.html" style="color: #d1d5db; text-decoration: none;">ARV Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="70-percent-rule.html" style="color: #d1d5db; text-decoration: none;">70% Rule Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/terms-of-service.html" style="color: #d1d5db; text-decoration: none;">Terms of Service</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/disclaimer.html" style="color: #d1d5db; text-decoration: none;">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Connect</h4>
+                    <p style="color: #d1d5db; margin-bottom: 1rem;">Questions about ARV analysis?</p>
+                    <a href="../contact.html" class="btn btn-primary">Get Help</a>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        function calculateARV() {
+            const squareFootage = parseFloat(document.getElementById('squareFootage').value) || 0;
+            const conditionAdjustment = parseFloat(document.getElementById('conditionAdjustment').value) || 0;
+            const locationAdjustment = parseFloat(document.getElementById('locationAdjustment').value) || 0;
+
+            // Get comp data
+            const compPrices = document.querySelectorAll('.comp-price');
+            const compSqfts = document.querySelectorAll('.comp-sqft');
+            const compPsfs = document.querySelectorAll('.comp-psf');
+
+            let validComps = [];
+            let totalPsf = 0;
+            let compCount = 0;
+
+            // Calculate price per sq ft for each comp
+            for (let i = 0; i < compPrices.length; i++) {
+                const price = parseFloat(compPrices[i].value) || 0;
+                const sqft = parseFloat(compSqfts[i].value) || 0;
+                
+                if (price > 0 && sqft > 0) {
+                    const psf = price / sqft;
+                    compPsfs[i].value = '$' + psf.toFixed(0);
+                    validComps.push({price, sqft, psf});
+                    totalPsf += psf;
+                    compCount++;
+                } else {
+                    compPsfs[i].value = '$0';
+                }
+            }
+
+            if (compCount === 0 || squareFootage === 0) {
+                document.getElementById('resultsCard').style.display = 'none';
+                return;
+            }
+
+            // Calculate average PSF
+            const avgPsf = totalPsf / compCount;
+
+            // Calculate base value
+            const baseValue = avgPsf * squareFootage;
+
+            // Apply adjustments
+            const conditionAdjAmount = baseValue * (conditionAdjustment / 100);
+            const locationAdjAmount = baseValue * (locationAdjustment / 100);
+
+            // Calculate final ARV
+            const arv = baseValue + conditionAdjAmount + locationAdjAmount;
+
+            // Display results
+            document.getElementById('arvResult').textContent = Utils.formatCurrency(arv);
+            document.getElementById('psfResult').textContent = '$' + Math.round(arv / squareFootage) + ' per sq ft';
+            document.getElementById('breakdown-avg-psf').textContent = '$' + avgPsf.toFixed(0);
+            document.getElementById('breakdown-subject-sqft').textContent = squareFootage.toLocaleString();
+            document.getElementById('breakdown-base-value').textContent = Utils.formatCurrency(baseValue);
+            document.getElementById('breakdown-condition-adj').textContent = (conditionAdjAmount >= 0 ? '+' : '') + Utils.formatCurrency(conditionAdjAmount);
+            document.getElementById('breakdown-location-adj').textContent = (locationAdjAmount >= 0 ? '+' : '') + Utils.formatCurrency(locationAdjAmount);
+            document.getElementById('breakdown-final-arv').textContent = Utils.formatCurrency(arv);
+
+            // Comp analysis
+            let analysisHtml = '<div class="comp-summary">';
+            analysisHtml += `<p><strong>Analysis Summary:</strong> Based on ${compCount} comparable sale${compCount > 1 ? 's' : ''}</p>`;
+            analysisHtml += '<ul>';
+            validComps.forEach((comp, index) => {
+                analysisHtml += `<li>Comp ${index + 1}: ${Utils.formatCurrency(comp.price)} (${comp.sqft.toLocaleString()} sq ft) = $${comp.psf.toFixed(0)}/sq ft</li>`;
+            });
+            analysisHtml += '</ul>';
+            analysisHtml += `<p><strong>Average Price per Sq Ft:</strong> $${avgPsf.toFixed(0)}</p>`;
+            if (compCount < 3) {
+                analysisHtml += '<p style="color: var(--warning-yellow);"><strong>Recommendation:</strong> For more accurate ARV estimation, try to include at least 3 comparable sales.</p>';
+            }
+            analysisHtml += '</div>';
+
+            document.getElementById('compAnalysis').innerHTML = analysisHtml;
+            document.getElementById('resultsCard').style.display = 'block';
+        }
+
+        // Add event listeners for real-time calculation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('#arvCalculatorForm input');
+            inputs.forEach(input => {
+                input.addEventListener('input', debounce(calculateARV, 300));
+            });
+        });
+    </script>
+</body>
+</html>

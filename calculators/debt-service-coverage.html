@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSCR Calculator - Debt Service Coverage Ratio | CalculateHome.com</title>
+    <meta name="description" content="Calculate debt service coverage ratio (DSCR) for real estate investment properties. Essential tool for analyzing cash flow vs debt obligations.">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Calculator Header -->
+    <section class="calculator-header bg-surface" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="text-center">
+                <h1>DSCR Calculator</h1>
+                <p class="calculator-subtitle">Calculate Debt Service Coverage Ratio for Investment Properties</p>
+                <div class="calculator-badges">
+                    <span class="badge">Essential Metric</span>
+                    <span class="badge">Lender Requirement</span>
+                    <span class="badge">Risk Assessment</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Content -->
+    <section class="calculator-content" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- Calculator Form -->
+                <div class="calculator-form">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Property Information</h2>
+                            <p>Enter your property details to calculate DSCR</p>
+                        </div>
+                        <div class="card-body">
+                            <form class="form" id="dscrCalculatorForm">
+                                <!-- Rental Income -->
+                                <div class="form-section">
+                                    <h3>Annual Rental Income</h3>
+                                    <div class="form-group">
+                                        <label for="grossRentalIncome" class="form-label">Gross Rental Income (Annual)</label>
+                                        <input type="number" id="grossRentalIncome" class="form-input" placeholder="60000" step="100">
+                                        <small class="form-help">Total annual rental income before expenses</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="otherIncome" class="form-label">Other Income (Annual)</label>
+                                        <input type="number" id="otherIncome" class="form-input" placeholder="0" step="100">
+                                        <small class="form-help">Parking, storage, laundry, etc.</small>
+                                    </div>
+                                </div>
+
+                                <!-- Operating Expenses -->
+                                <div class="form-section">
+                                    <h3>Annual Operating Expenses</h3>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label for="propertyTaxes" class="form-label">Property Taxes</label>
+                                            <input type="number" id="propertyTaxes" class="form-input" placeholder="5000" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="insurance" class="form-label">Insurance</label>
+                                            <input type="number" id="insurance" class="form-input" placeholder="1500" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="maintenance" class="form-label">Maintenance & Repairs</label>
+                                            <input type="number" id="maintenance" class="form-input" placeholder="3000" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="propertyManagement" class="form-label">Property Management</label>
+                                            <input type="number" id="propertyManagement" class="form-input" placeholder="0" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="utilities" class="form-label">Utilities (Owner-Paid)</label>
+                                            <input type="number" id="utilities" class="form-input" placeholder="0" step="100">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="otherExpenses" class="form-label">Other Expenses</label>
+                                            <input type="number" id="otherExpenses" class="form-input" placeholder="1000" step="100">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="vacancyRate" class="form-label">Vacancy Rate (%)</label>
+                                        <input type="number" id="vacancyRate" class="form-input" placeholder="5" step="0.1" min="0" max="100">
+                                        <small class="form-help">Expected vacancy percentage (typically 5-10%)</small>
+                                    </div>
+                                </div>
+
+                                <!-- Debt Information -->
+                                <div class="form-section">
+                                    <h3>Annual Debt Service</h3>
+                                    <div class="form-group">
+                                        <label for="annualDebtService" class="form-label">Total Annual Debt Payments</label>
+                                        <input type="number" id="annualDebtService" class="form-input" placeholder="30000" step="100">
+                                        <small class="form-help">Principal + Interest payments for all loans on the property</small>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-lg" onclick="calculateDSCR()" style="width: 100%;">
+                                    Calculate DSCR
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="calculator-results">
+                    <div class="card" id="resultsCard" style="display: none;">
+                        <div class="card-header">
+                            <h2>DSCR Analysis Results</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="result-section">
+                                <div class="result-main">
+                                    <div class="result-value" id="dscrResult">-</div>
+                                    <div class="result-label">Debt Service Coverage Ratio</div>
+                                </div>
+                                <div class="result-grade" id="dscrGrade">-</div>
+                            </div>
+
+                            <div class="result-breakdown">
+                                <h3>Calculation Breakdown</h3>
+                                <div class="breakdown-item">
+                                    <span>Gross Rental Income:</span>
+                                    <span id="breakdown-gross-income">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Other Income:</span>
+                                    <span id="breakdown-other-income">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Vacancy Allowance:</span>
+                                    <span id="breakdown-vacancy" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Effective Gross Income:</span>
+                                    <span id="breakdown-effective-income">$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item">
+                                    <span>Operating Expenses:</span>
+                                    <span id="breakdown-expenses" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item total">
+                                    <span>Net Operating Income:</span>
+                                    <span id="breakdown-noi">$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Annual Debt Service:</span>
+                                    <span id="breakdown-debt-service" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item total">
+                                    <span>DSCR (NOI ÷ Debt Service):</span>
+                                    <span id="breakdown-dscr">0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="result-interpretation">
+                                <h3>DSCR Interpretation</h3>
+                                <div id="dscrInterpretation">
+                                    <p>Enter property details to see DSCR analysis and interpretation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DSCR Guide -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Understanding DSCR</h3>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Debt Service Coverage Ratio (DSCR)</strong> measures a property's ability to cover its debt payments with its net operating income.</p>
+                            
+                            <h4>DSCR Benchmarks:</h4>
+                            <ul>
+                                <li><strong>1.25+:</strong> Excellent - Strong cash flow coverage</li>
+                                <li><strong>1.15-1.24:</strong> Good - Adequate debt coverage</li>
+                                <li><strong>1.00-1.14:</strong> Acceptable - Minimal coverage</li>
+                                <li><strong>Below 1.00:</strong> Poor - Insufficient income</li>
+                            </ul>
+                            
+                            <h4>Why DSCR Matters:</h4>
+                            <ul>
+                                <li>Lender requirement for commercial loans</li>
+                                <li>Risk assessment for cash flow stability</li>
+                                <li>Investment safety evaluation</li>
+                                <li>Refinancing qualification metric</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Calculators -->
+    <section class="related-calculators bg-surface" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="text-center mb-4">Related Calculators</h2>
+            <div class="grid grid-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cash Flow Calculator</h3>
+                        <p>Analyze monthly and annual cash flow from rental properties.</p>
+                        <a href="cash-flow-calculator.html" class="btn btn-primary">Calculate Cash Flow</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cap Rate Calculator</h3>
+                        <p>Calculate capitalization rates for investment comparison.</p>
+                        <a href="cap-rate-calculator.html" class="btn btn-primary">Calculate Cap Rate</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Rental Investment</h3>
+                        <p>Comprehensive analysis combining multiple investment metrics.</p>
+                        <a href="rental-investment.html" class="btn btn-primary">Analyze Investment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 3rem 0 1rem;">
+        <div class="container">
+            <div class="grid grid-4" style="margin-bottom: 2rem;">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-on-cash-return.html" style="color: #d1d5db; text-decoration: none;">Cash-on-Cash Return</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="debt-service-coverage.html" style="color: #d1d5db; text-decoration: none;">DSCR Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/terms-of-service.html" style="color: #d1d5db; text-decoration: none;">Terms of Service</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/disclaimer.html" style="color: #d1d5db; text-decoration: none;">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Connect</h4>
+                    <p style="color: #d1d5db; margin-bottom: 1rem;">Questions about DSCR analysis?</p>
+                    <a href="../contact.html" class="btn btn-primary">Get Help</a>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        function calculateDSCR() {
+            const grossRentalIncome = parseFloat(document.getElementById('grossRentalIncome').value) || 0;
+            const otherIncome = parseFloat(document.getElementById('otherIncome').value) || 0;
+            const propertyTaxes = parseFloat(document.getElementById('propertyTaxes').value) || 0;
+            const insurance = parseFloat(document.getElementById('insurance').value) || 0;
+            const maintenance = parseFloat(document.getElementById('maintenance').value) || 0;
+            const propertyManagement = parseFloat(document.getElementById('propertyManagement').value) || 0;
+            const utilities = parseFloat(document.getElementById('utilities').value) || 0;
+            const otherExpenses = parseFloat(document.getElementById('otherExpenses').value) || 0;
+            const vacancyRate = parseFloat(document.getElementById('vacancyRate').value) || 0;
+            const annualDebtService = parseFloat(document.getElementById('annualDebtService').value) || 0;
+
+            // Calculate effective gross income
+            const totalGrossIncome = grossRentalIncome + otherIncome;
+            const vacancyAllowance = totalGrossIncome * (vacancyRate / 100);
+            const effectiveGrossIncome = totalGrossIncome - vacancyAllowance;
+
+            // Calculate total operating expenses
+            const totalExpenses = propertyTaxes + insurance + maintenance + propertyManagement + utilities + otherExpenses;
+
+            // Calculate NOI
+            const noi = effectiveGrossIncome - totalExpenses;
+
+            // Calculate DSCR
+            const dscr = annualDebtService > 0 ? noi / annualDebtService : 0;
+
+            // Display results
+            document.getElementById('dscrResult').textContent = dscr.toFixed(2);
+            document.getElementById('breakdown-gross-income').textContent = Utils.formatCurrency(grossRentalIncome);
+            document.getElementById('breakdown-other-income').textContent = Utils.formatCurrency(otherIncome);
+            document.getElementById('breakdown-vacancy').textContent = '-' + Utils.formatCurrency(vacancyAllowance);
+            document.getElementById('breakdown-effective-income').textContent = Utils.formatCurrency(effectiveGrossIncome);
+            document.getElementById('breakdown-expenses').textContent = '-' + Utils.formatCurrency(totalExpenses);
+            document.getElementById('breakdown-noi').textContent = Utils.formatCurrency(noi);
+            document.getElementById('breakdown-debt-service').textContent = '-' + Utils.formatCurrency(annualDebtService);
+            document.getElementById('breakdown-dscr').textContent = dscr.toFixed(2);
+
+            // Grade and interpretation
+            let grade, interpretation;
+            if (dscr >= 1.25) {
+                grade = 'Excellent';
+                interpretation = '<p><strong>Excellent DSCR!</strong> This property generates strong cash flow relative to its debt obligations. Lenders view this very favorably, and you have a good safety margin for unexpected expenses or income fluctuations.</p>';
+            } else if (dscr >= 1.15) {
+                grade = 'Good';
+                interpretation = '<p><strong>Good DSCR.</strong> The property generates adequate cash flow to cover debt payments with some buffer. Most commercial lenders will approve financing at this level.</p>';
+            } else if (dscr >= 1.00) {
+                grade = 'Acceptable';
+                interpretation = '<p><strong>Acceptable DSCR.</strong> The property barely covers its debt obligations. Consider improving income or reducing expenses to increase your safety margin.</p>';
+            } else if (dscr > 0) {
+                grade = 'Poor';
+                interpretation = '<p><strong>Poor DSCR.</strong> The property does not generate enough income to cover debt payments. This investment would require additional capital injection monthly.</p>';
+            } else {
+                grade = 'Invalid';
+                interpretation = '<p><strong>Invalid calculation.</strong> Please check your inputs, particularly the debt service amount.</p>';
+            }
+
+            document.getElementById('dscrGrade').textContent = grade;
+            document.getElementById('dscrInterpretation').innerHTML = interpretation;
+            document.getElementById('resultsCard').style.display = 'block';
+        }
+
+        // Add event listeners for real-time calculation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('#dscrCalculatorForm input');
+            inputs.forEach(input => {
+                input.addEventListener('input', debounce(calculateDSCR, 300));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cap Rate Calculator - Real Estate Investment Analysis | CalculateHome.com</title>
+    <meta name="description" content="Calculate capitalization rates for real estate investments. Free cap rate calculator with investment grade analysis, market comparisons, and detailed reports for property investors.">
+    <meta name="keywords" content="cap rate calculator, capitalization rate, real estate investment, property analysis, NOI calculator, investment grade">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Cap Rate Calculator - Real Estate Investment Analysis">
+    <meta property="og:description" content="Calculate cap rates instantly with our professional real estate investment calculator. Get investment grade analysis and market comparisons.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calculatehome.com/calculators/cap-rate-calculator.html">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cap Rate Calculator",
+      "description": "Calculate capitalization rates for real estate investment properties",
+      "url": "https://calculatehome.com/calculators/cap-rate-calculator.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container" style="padding: 1rem 0;">
+        <nav aria-label="breadcrumb">
+            <ol style="display: flex; list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+                <li><a href="../index.html" style="color: var(--accent-blue); text-decoration: none;">Home</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li><a href="index.html" style="color: var(--accent-blue); text-decoration: none;">Calculators</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li>Cap Rate Calculator</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 2rem 0;">
+        <div class="calculator-container">
+            <!-- Header -->
+            <div class="calculator-header">
+                <h1 class="calculator-title">Cap Rate Calculator</h1>
+                <p class="calculator-description">
+                    Calculate the capitalization rate (cap rate) for real estate investment properties. The cap rate is a key metric that helps investors evaluate the potential return on investment by comparing the net operating income to the property value.
+                </p>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="calculator-body">
+                <div class="calculator-layout">
+                    <!-- Input Section -->
+                    <div class="calculator-inputs">
+                        <div class="results-header">
+                            <h3 class="results-title">Property Details</h3>
+                            <p class="results-subtitle">Enter your property information to calculate the cap rate</p>
+                        </div>
+
+                        <!-- Property Value -->
+                        <div class="input-group">
+                            <label class="input-label" for="propertyValue">Property Value</label>
+                            <p class="input-description">Current market value or purchase price of the property</p>
+                            <div class="input-addon" data-addon="$">
+                                <input type="number" 
+                                       id="propertyValue" 
+                                       class="input-field" 
+                                       placeholder="500000"
+                                       min="10000"
+                                       max="10000000"
+                                       step="1000">
+                            </div>
+                            <div class="field-error" id="propertyValueError">Please enter a valid property value between $10,000 and $10,000,000</div>
+                        </div>
+
+                        <!-- Annual Rental Income -->
+                        <div class="input-group">
+                            <label class="input-label" for="annualIncome">Annual Rental Income</label>
+                            <p class="input-description">Total annual gross rental income from the property</p>
+                            <div class="input-addon" data-addon="$">
+                                <input type="number" 
+                                       id="annualIncome" 
+                                       class="input-field" 
+                                       placeholder="48000"
+                                       min="0"
+                                       max="1000000"
+                                       step="100">
+                            </div>
+                            <div class="field-error" id="annualIncomeError">Please enter a valid annual income between $0 and $1,000,000</div>
+                        </div>
+
+                        <!-- Annual Operating Expenses -->
+                        <div class="input-group">
+                            <label class="input-label" for="annualExpenses">Annual Operating Expenses</label>
+                            <p class="input-description">Total annual expenses (taxes, insurance, maintenance, management, etc.)</p>
+                            <div class="input-addon" data-addon="$">
+                                <input type="number" 
+                                       id="annualExpenses" 
+                                       class="input-field" 
+                                       placeholder="12000"
+                                       min="0"
+                                       max="500000"
+                                       step="100">
+                            </div>
+                            <div class="field-error" id="annualExpensesError">Please enter valid annual expenses between $0 and $500,000</div>
+                        </div>
+
+                        <!-- Quick Expense Calculator -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">Quick Expense Breakdown</h4>
+                                <p class="card-subtitle">Estimate your annual expenses (optional)</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="expense-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Property Taxes:</span>
+                                    <input type="number" id="propertyTaxes" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="expense-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Insurance:</span>
+                                    <input type="number" id="insurance" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="expense-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Maintenance:</span>
+                                    <input type="number" id="maintenance" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="expense-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Property Management:</span>
+                                    <input type="number" id="management" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="expense-item" style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                    <span>Other Expenses:</span>
+                                    <input type="number" id="otherExpenses" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="calculateTotalExpenses()" style="width: 100%;">
+                                    Calculate Total Expenses
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="calculator-results">
+                        <div class="results-header">
+                            <h3 class="results-title">Cap Rate Analysis</h3>
+                            <p class="results-subtitle">Investment performance metrics</p>
+                        </div>
+
+                        <!-- Net Operating Income -->
+                        <div class="result-item">
+                            <div class="result-label">Net Operating Income (NOI)</div>
+                            <div class="result-value" id="noiResult">$0</div>
+                        </div>
+
+                        <!-- Cap Rate -->
+                        <div class="result-item" style="border-left-color: var(--success-green);">
+                            <div class="result-label">Capitalization Rate</div>
+                            <div class="result-value" id="capRateResult">0.00%</div>
+                            <div class="investment-grade" id="capRateGrade">-</div>
+                        </div>
+
+                        <!-- Monthly NOI -->
+                        <div class="result-item">
+                            <div class="result-label">Monthly Net Operating Income</div>
+                            <div class="result-value" id="monthlyNoiResult">$0</div>
+                        </div>
+
+                        <!-- Expense Ratio -->
+                        <div class="result-item">
+                            <div class="result-label">Operating Expense Ratio</div>
+                            <div class="result-value" id="expenseRatioResult">0.00%</div>
+                        </div>
+
+                        <!-- Investment Analysis -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--surface);">
+                            <div class="card-header">
+                                <h4 class="card-title">Investment Analysis</h4>
+                            </div>
+                            <div class="card-body">
+                                <div id="investmentAnalysis" class="text-secondary">
+                                    Enter property details to see investment analysis and recommendations.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Market Comparison -->
+                        <div class="comparison-container" style="background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <h4 class="comparison-title">Market Benchmarks</h4>
+                            <div class="comparison-grid">
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Excellent</div>
+                                    <div class="comparison-value" style="color: var(--success-green);">8%+</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Good</div>
+                                    <div class="comparison-value" style="color: var(--accent-blue);">6% - 8%</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Fair</div>
+                                    <div class="comparison-value" style="color: var(--warning-yellow);">4% - 6%</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Poor</div>
+                                    <div class="comparison-value" style="color: var(--error-red);">Under 4%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="calculator-actions">
+                    <button type="button" class="btn btn-primary action-btn" onclick="resetCalculator()">
+                        Reset Calculator
+                    </button>
+                    <button type="button" class="btn btn-secondary action-btn" onclick="printResults()">
+                        Print Results
+                    </button>
+                    <button type="button" class="btn btn-success action-btn" onclick="saveCalculation()">
+                        Save Calculation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <section class="education-section" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Understanding Cap Rates</h2>
+                    <p class="card-subtitle">Essential knowledge for real estate investors</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h3>What is a Cap Rate?</h3>
+                            <p>The capitalization rate (cap rate) is a fundamental metric in real estate investing that measures the annual return on investment. It's calculated by dividing the property's Net Operating Income (NOI) by its current market value or purchase price.</p>
+                            
+                            <h4>Formula:</h4>
+                            <div class="card" style="background-color: var(--surface); padding: 1rem; margin: 1rem 0;">
+                                <strong>Cap Rate = (Net Operating Income ÷ Property Value) × 100</strong>
+                            </div>
+
+                            <h4>Key Benefits:</h4>
+                            <ul>
+                                <li>Compare properties of different sizes and locations</li>
+                                <li>Assess investment potential quickly</li>
+                                <li>Determine fair market value</li>
+                                <li>Evaluate risk vs. return</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Cap Rate Interpretation</h3>
+                            <p>Understanding what different cap rates mean for your investment strategy:</p>
+                            
+                            <div class="result-item" style="background-color: #dcfce7; border-left-color: var(--success-green);">
+                                <div class="result-label" style="color: #166534;">High Cap Rate (8%+)</div>
+                                <div style="color: #166534; font-size: 0.9rem;">Higher returns but potentially higher risk or lower-quality properties</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #dbeafe; border-left-color: var(--accent-blue);">
+                                <div class="result-label" style="color: #1e40af;">Moderate Cap Rate (6-8%)</div>
+                                <div style="color: #1e40af; font-size: 0.9rem;">Balanced risk and return, good for stable cash flow</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #fef3c7; border-left-color: var(--warning-yellow);">
+                                <div class="result-label" style="color: #92400e;">Lower Cap Rate (4-6%)</div>
+                                <div style="color: #92400e; font-size: 0.9rem;">Lower risk, stable markets, potential appreciation</div>
+                            </div>
+
+                            <h4>Factors Affecting Cap Rates:</h4>
+                            <ul>
+                                <li>Property location and market conditions</li>
+                                <li>Property type and condition</li>
+                                <li>Local economic factors</li>
+                                <li>Interest rate environment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Calculators -->
+        <section class="related-calculators" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Related Investment Calculators</h2>
+                    <p class="card-subtitle">Complete your investment analysis</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cash Flow Calculator</h4>
+                                <p style="font-size: 0.9rem;">Analyze monthly cash flow and expenses</p>
+                                <a href="cash-flow-calculator.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cash-on-Cash Return</h4>
+                                <p style="font-size: 0.9rem;">Measure return on invested capital</p>
+                                <a href="cash-on-cash-return.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Rental Investment</h4>
+                                <p style="font-size: 0.9rem;">Comprehensive property analysis</p>
+                                <a href="rental-investment.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <div class="grid grid-4">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="rental-investment.html" style="color: #d1d5db; text-decoration: none;">Rental Investment</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/how-to-calculate-cap-rate.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Guide</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <p style="color: #d1d5db;">Professional real estate investment calculators for property analysis and investment decisions.</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center; margin-top: 2rem;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        // Initialize cap rate calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCapRateCalculator();
+        });
+    </script>
+</body>
+</html>

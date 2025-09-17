@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash-on-Cash Return Calculator - Investment Analysis | CalculateHome.com</title>
+    <meta name="description" content="Calculate cash-on-cash return for real estate investments. Measure return on invested capital with our professional CoC return calculator. Free investment analysis tool.">
+    <meta name="keywords" content="cash on cash return calculator, CoC return, real estate ROI, investment return calculator, cash return analysis">
+    
+    <!-- Open Graph tags -->
+    <meta property="og:title" content="Cash-on-Cash Return Calculator - Investment Analysis">
+    <meta property="og:description" content="Calculate cash-on-cash return to measure the efficiency of your real estate investment capital. Professional analysis tools for investors.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calculatehome.com/calculators/cash-on-cash-return.html">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cash-on-Cash Return Calculator",
+      "description": "Calculate cash-on-cash return for real estate investment analysis",
+      "url": "https://calculatehome.com/calculators/cash-on-cash-return.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container" style="padding: 1rem 0;">
+        <nav aria-label="breadcrumb">
+            <ol style="display: flex; list-style: none; padding: 0; margin: 0; color: var(--text-secondary);">
+                <li><a href="../index.html" style="color: var(--accent-blue); text-decoration: none;">Home</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li><a href="index.html" style="color: var(--accent-blue); text-decoration: none;">Calculators</a></li>
+                <li style="margin: 0 0.5rem;">/</li>
+                <li>Cash-on-Cash Return Calculator</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 2rem 0;">
+        <div class="calculator-container">
+            <!-- Header -->
+            <div class="calculator-header">
+                <h1 class="calculator-title">Cash-on-Cash Return Calculator</h1>
+                <p class="calculator-description">
+                    Calculate the cash-on-cash return (CoC) for your real estate investment. This metric measures the annual return you receive on the actual cash you invested, helping you evaluate the efficiency of your capital deployment and compare different investment opportunities.
+                </p>
+            </div>
+
+            <!-- Calculator Body -->
+            <div class="calculator-body">
+                <div class="calculator-layout">
+                    <!-- Input Section -->
+                    <div class="calculator-inputs">
+                        <div class="results-header">
+                            <h3 class="results-title">Investment Details</h3>
+                            <p class="results-subtitle">Enter your investment information to calculate cash-on-cash return</p>
+                        </div>
+
+                        <!-- Annual Cash Flow -->
+                        <div class="input-group">
+                            <label class="input-label" for="annualCashFlow">Annual Cash Flow</label>
+                            <p class="input-description">Net annual cash flow from the property (after all expenses and debt service)</p>
+                            <div class="input-addon" data-addon="$">
+                                <input type="number" 
+                                       id="annualCashFlow" 
+                                       class="input-field" 
+                                       placeholder="3600"
+                                       min="-50000"
+                                       max="200000"
+                                       step="100">
+                            </div>
+                            <div class="field-error" id="annualCashFlowError">Please enter a valid annual cash flow between -$50,000 and $200,000</div>
+                        </div>
+
+                        <!-- Total Cash Invested -->
+                        <div class="input-group">
+                            <label class="input-label" for="totalCashInvested">Total Cash Invested</label>
+                            <p class="input-description">Total cash out of pocket (down payment, closing costs, initial repairs, etc.)</p>
+                            <div class="input-addon" data-addon="$">
+                                <input type="number" 
+                                       id="totalCashInvested" 
+                                       class="input-field" 
+                                       placeholder="125000"
+                                       min="1000"
+                                       max="2000000"
+                                       step="1000">
+                            </div>
+                            <div class="field-error" id="totalCashInvestedError">Please enter a valid investment amount between $1,000 and $2,000,000</div>
+                        </div>
+
+                        <!-- Cash Investment Breakdown -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">Cash Investment Breakdown</h4>
+                                <p class="card-subtitle">Calculate your total cash invested (optional)</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="investment-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Down Payment:</span>
+                                    <input type="number" id="downPayment" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="investment-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Closing Costs:</span>
+                                    <input type="number" id="closingCosts" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="investment-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Initial Repairs:</span>
+                                    <input type="number" id="initialRepairs" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="investment-item" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Other Costs:</span>
+                                    <input type="number" id="otherCosts" class="form-input" style="width: 120px; padding: 0.25rem 0.5rem;" placeholder="0">
+                                </div>
+                                <div class="investment-item" style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: var(--font-weight-semibold); border-top: 1px solid var(--border-gray); padding-top: 0.5rem;">
+                                    <span>Total Investment:</span>
+                                    <span id="calculatedTotal">$0</span>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="calculateTotalInvestment()" style="width: 100%;">
+                                    Use Calculated Total
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Reference -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--surface); border: 1px solid var(--border-gray);">
+                            <div class="card-header">
+                                <h4 class="card-title">What Should I Include?</h4>
+                            </div>
+                            <div class="card-body">
+                                <div style="margin-bottom: 1rem;">
+                                    <h5 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Cash Flow Sources:</h5>
+                                    <ul style="font-size: 0.875rem; margin-left: 1rem;">
+                                        <li>Monthly net rental income</li>
+                                        <li>Annual cash flow after expenses</li>
+                                        <li>Tax benefits (if applicable)</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 style="color: var(--accent-blue); margin-bottom: 0.5rem;">Cash Investment Includes:</h5>
+                                    <ul style="font-size: 0.875rem; margin-left: 1rem;">
+                                        <li>Down payment</li>
+                                        <li>Closing costs</li>
+                                        <li>Initial repairs/improvements</li>
+                                        <li>Other out-of-pocket costs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="calculator-results">
+                        <div class="results-header">
+                            <h3 class="results-title">Return Analysis</h3>
+                            <p class="results-subtitle">Your cash-on-cash return metrics</p>
+                        </div>
+
+                        <!-- Cash-on-Cash Return -->
+                        <div class="result-item" style="border-left-color: var(--success-green);">
+                            <div class="result-label">Cash-on-Cash Return</div>
+                            <div class="result-value" id="cocReturnResult">0.00%</div>
+                            <div class="investment-grade" id="cocReturnGrade">-</div>
+                        </div>
+
+                        <!-- Monthly Return -->
+                        <div class="result-item">
+                            <div class="result-label">Monthly Cash Return</div>
+                            <div class="result-value" id="monthlyCashReturnResult">$0</div>
+                        </div>
+
+                        <!-- Annual Cash Return -->
+                        <div class="result-item">
+                            <div class="result-label">Annual Cash Return</div>
+                            <div class="result-value" id="annualCashReturnResult">$0</div>
+                        </div>
+
+                        <!-- Investment Efficiency -->
+                        <div class="result-item">
+                            <div class="result-label">Investment Efficiency</div>
+                            <div class="result-value" id="investmentEfficiencyResult">-</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                                Return per $1,000 invested
+                            </div>
+                        </div>
+
+                        <!-- Investment Analysis -->
+                        <div class="card" style="margin-top: 1.5rem; background-color: var(--surface);">
+                            <div class="card-header">
+                                <h4 class="card-title">Investment Analysis</h4>
+                            </div>
+                            <div class="card-body">
+                                <div id="cocAnalysis" class="text-secondary">
+                                    Enter your investment details to see return analysis and recommendations.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Return Projections -->
+                        <div class="comparison-container" style="background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <h4 class="comparison-title">Return Projections</h4>
+                            <div class="comparison-grid">
+                                <div class="comparison-item">
+                                    <div class="comparison-label">1 Year</div>
+                                    <div class="comparison-value" id="oneYearReturn">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">5 Years</div>
+                                    <div class="comparison-value" id="fiveYearReturn">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">10 Years</div>
+                                    <div class="comparison-value" id="tenYearReturn">$0</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Total Return</div>
+                                    <div class="comparison-value" id="totalProjectedReturn">0.00%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Market Benchmarks -->
+                        <div class="comparison-container" style="background-color: var(--background); border: 1px solid var(--border-gray);">
+                            <h4 class="comparison-title">Market Benchmarks</h4>
+                            <div class="comparison-grid">
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Excellent</div>
+                                    <div class="comparison-value" style="color: var(--success-green);">12%+</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Good</div>
+                                    <div class="comparison-value" style="color: var(--accent-blue);">8% - 12%</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Fair</div>
+                                    <div class="comparison-value" style="color: var(--warning-yellow);">4% - 8%</div>
+                                </div>
+                                <div class="comparison-item">
+                                    <div class="comparison-label">Poor</div>
+                                    <div class="comparison-value" style="color: var(--error-red);">Under 4%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="calculator-actions">
+                    <button type="button" class="btn btn-primary action-btn" onclick="resetCalculator()">
+                        Reset Calculator
+                    </button>
+                    <button type="button" class="btn btn-secondary action-btn" onclick="printResults()">
+                        Print Results
+                    </button>
+                    <button type="button" class="btn btn-success action-btn" onclick="saveCalculation()">
+                        Save Calculation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <section class="education-section" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Understanding Cash-on-Cash Return</h2>
+                    <p class="card-subtitle">Essential knowledge for real estate investment analysis</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h3>What is Cash-on-Cash Return?</h3>
+                            <p>Cash-on-cash return (CoC) measures the annual return you receive on the actual cash you invested in a property. Unlike other metrics, it focuses specifically on the cash you put out of pocket, making it perfect for comparing different investment opportunities.</p>
+                            
+                            <h4>Formula:</h4>
+                            <div class="card" style="background-color: var(--surface); padding: 1rem; margin: 1rem 0;">
+                                <strong>CoC Return = (Annual Cash Flow ÷ Total Cash Invested) × 100</strong>
+                            </div>
+
+                            <h4>Why It Matters:</h4>
+                            <ul>
+                                <li>Measures actual return on your cash investment</li>
+                                <li>Helps compare different investment opportunities</li>
+                                <li>Evaluates the efficiency of your capital</li>
+                                <li>Focuses on real cash returns, not paper gains</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>CoC Return Interpretation</h3>
+                            <p>Understanding what different cash-on-cash returns mean for your investment strategy:</p>
+                            
+                            <div class="result-item" style="background-color: #dcfce7; border-left-color: var(--success-green);">
+                                <div class="result-label" style="color: #166534;">High CoC Return (12%+)</div>
+                                <div style="color: #166534; font-size: 0.9rem;">Excellent return on invested capital, well above market averages</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #dbeafe; border-left-color: var(--accent-blue);">
+                                <div class="result-label" style="color: #1e40af;">Good CoC Return (8-12%)</div>
+                                <div style="color: #1e40af; font-size: 0.9rem;">Solid return, competitive with market expectations</div>
+                            </div>
+                            
+                            <div class="result-item" style="background-color: #fef3c7; border-left-color: var(--warning-yellow);">
+                                <div class="result-label" style="color: #92400e;">Fair CoC Return (4-8%)</div>
+                                <div style="color: #92400e; font-size: 0.9rem;">Moderate return, consider if it meets your investment goals</div>
+                            </div>
+
+                            <h4>Factors Affecting CoC Return:</h4>
+                            <ul>
+                                <li>Amount of leverage (financing) used</li>
+                                <li>Property cash flow performance</li>
+                                <li>Initial cash investment amount</li>
+                                <li>Market conditions and timing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Calculators -->
+        <section class="related-calculators" style="margin-top: 3rem;">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Related Investment Calculators</h2>
+                    <p class="card-subtitle">Complete your investment analysis</p>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cap Rate Calculator</h4>
+                                <p style="font-size: 0.9rem;">Calculate capitalization rates</p>
+                                <a href="cap-rate-calculator.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Cash Flow Calculator</h4>
+                                <p style="font-size: 0.9rem;">Analyze monthly cash flow</p>
+                                <a href="cash-flow-calculator.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                        
+                        <div class="card" style="text-align: center;">
+                            <div class="card-body">
+                                <h4 style="color: var(--accent-blue);">Rental Investment</h4>
+                                <p style="font-size: 0.9rem;">Comprehensive property analysis</p>
+                                <a href="rental-investment.html" class="btn btn-primary btn-sm">Calculate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <div class="grid grid-4">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-on-cash-return.html" style="color: #d1d5db; text-decoration: none;">Cash-on-Cash Return</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/terms-of-service.html" style="color: #d1d5db; text-decoration: none;">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <p style="color: #d1d5db;">Professional cash-on-cash return analysis for real estate investment decisions and portfolio optimization.</p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center; margin-top: 2rem;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        // Initialize cash-on-cash return calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCoCReturnCalculator();
+        });
+
+        // Calculate total investment breakdown
+        function calculateTotalInvestment() {
+            const downPayment = parseFloat(document.getElementById('downPayment')?.value || 0);
+            const closingCosts = parseFloat(document.getElementById('closingCosts')?.value || 0);
+            const initialRepairs = parseFloat(document.getElementById('initialRepairs')?.value || 0);
+            const otherCosts = parseFloat(document.getElementById('otherCosts')?.value || 0);
+
+            const total = downPayment + closingCosts + initialRepairs + otherCosts;
+            
+            // Update the display
+            document.getElementById('calculatedTotal').textContent = '$' + total.toLocaleString();
+            
+            // Update the main input field
+            const totalCashInvestedField = document.getElementById('totalCashInvested');
+            if (totalCashInvestedField) {
+                totalCashInvestedField.value = total;
+                totalCashInvestedField.dispatchEvent(new Event('input'));
+            }
+        }
+
+        // Update calculated total when breakdown values change
+        ['downPayment', 'closingCosts', 'initialRepairs', 'otherCosts'].forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', function() {
+                    const downPayment = parseFloat(document.getElementById('downPayment')?.value || 0);
+                    const closingCosts = parseFloat(document.getElementById('closingCosts')?.value || 0);
+                    const initialRepairs = parseFloat(document.getElementById('initialRepairs')?.value || 0);
+                    const otherCosts = parseFloat(document.getElementById('otherCosts')?.value || 0);
+
+                    const total = downPayment + closingCosts + initialRepairs + otherCosts;
+                    document.getElementById('calculatedTotal').textContent = '$' + total.toLocaleString();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

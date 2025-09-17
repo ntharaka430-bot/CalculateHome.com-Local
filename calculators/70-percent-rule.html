@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>70% Rule Calculator - Fix & Flip Analysis | CalculateHome.com</title>
+    <meta name="description" content="Calculate maximum purchase price using the 70% rule for house flipping. Essential tool for fix and flip real estate investors.">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/calculators.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand">CalculateHome.com</a>
+            
+            <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="navbar-nav">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="index.html" class="active">Calculators</a></li>
+                <li><a href="../blog/index.html">Investor Guide</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Calculator Header -->
+    <section class="calculator-header bg-surface" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="text-center">
+                <h1>70% Rule Calculator</h1>
+                <p class="calculator-subtitle">Quick Fix & Flip Deal Evaluation</p>
+                <div class="calculator-badges">
+                    <span class="badge">Fix & Flip</span>
+                    <span class="badge">Quick Analysis</span>
+                    <span class="badge">Deal Evaluation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Content -->
+    <section class="calculator-content" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- Calculator Form -->
+                <div class="calculator-form">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Property Analysis</h2>
+                            <p>Enter property details to evaluate the deal</p>
+                        </div>
+                        <div class="card-body">
+                            <form class="form" id="seventyRuleForm">
+                                <!-- After Repair Value -->
+                                <div class="form-section">
+                                    <h3>After Repair Value (ARV)</h3>
+                                    <div class="form-group">
+                                        <label for="arv" class="form-label">Estimated ARV</label>
+                                        <input type="number" id="arv" class="form-input" placeholder="300000" step="1000">
+                                        <small class="form-help">Expected market value after all repairs and improvements</small>
+                                    </div>
+                                </div>
+
+                                <!-- Repair Costs -->
+                                <div class="form-section">
+                                    <h3>Estimated Repair Costs</h3>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label for="kitchenCost" class="form-label">Kitchen Renovation</label>
+                                            <input type="number" id="kitchenCost" class="form-input" placeholder="15000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="bathroomCost" class="form-label">Bathroom Renovation</label>
+                                            <input type="number" id="bathroomCost" class="form-input" placeholder="8000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="flooringCost" class="form-label">Flooring</label>
+                                            <input type="number" id="flooringCost" class="form-input" placeholder="6000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="paintingCost" class="form-label">Painting</label>
+                                            <input type="number" id="paintingCost" class="form-input" placeholder="3000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="roofingCost" class="form-label">Roofing</label>
+                                            <input type="number" id="roofingCost" class="form-input" placeholder="0" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="hvacCost" class="form-label">HVAC</label>
+                                            <input type="number" id="hvacCost" class="form-input" placeholder="0" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="electricalCost" class="form-label">Electrical</label>
+                                            <input type="number" id="electricalCost" class="form-input" placeholder="0" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="plumbingCost" class="form-label">Plumbing</label>
+                                            <input type="number" id="plumbingCost" class="form-input" placeholder="0" step="500">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="otherRepairCosts" class="form-label">Other Repairs & Improvements</label>
+                                        <input type="number" id="otherRepairCosts" class="form-input" placeholder="5000" step="500">
+                                        <small class="form-help">Appliances, fixtures, landscaping, etc.</small>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="contingencyPercent" class="form-label">Contingency Buffer (%)</label>
+                                        <input type="number" id="contingencyPercent" class="form-input" placeholder="15" step="1" min="0" max="50">
+                                        <small class="form-help">Buffer for unexpected costs (typically 10-20%)</small>
+                                    </div>
+                                </div>
+
+                                <!-- Additional Costs -->
+                                <div class="form-section">
+                                    <h3>Additional Costs (Optional)</h3>
+                                    <div class="grid grid-2">
+                                        <div class="form-group">
+                                            <label for="closingCosts" class="form-label">Closing Costs</label>
+                                            <input type="number" id="closingCosts" class="form-input" placeholder="3000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="holdingCosts" class="form-label">Holding Costs</label>
+                                            <input type="number" id="holdingCosts" class="form-input" placeholder="2000" step="500">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="sellingCosts" class="form-label">Selling Costs</label>
+                                            <input type="number" id="sellingCosts" class="form-input" placeholder="18000" step="500">
+                                            <small class="form-help">Agent commissions, transfer taxes, etc.</small>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="desiredProfit" class="form-label">Desired Profit</label>
+                                            <input type="number" id="desiredProfit" class="form-input" placeholder="30000" step="1000">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-primary btn-lg" onclick="calculate70Rule()" style="width: 100%;">
+                                    Calculate Maximum Offer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="calculator-results">
+                    <div class="card" id="resultsCard" style="display: none;">
+                        <div class="card-header">
+                            <h2>70% Rule Analysis</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="result-section">
+                                <div class="result-main">
+                                    <div class="result-value" id="maxOfferResult">$0</div>
+                                    <div class="result-label">Maximum Purchase Price (70% Rule)</div>
+                                </div>
+                            </div>
+
+                            <div class="result-comparison">
+                                <div class="comparison-item">
+                                    <span>Conservative Offer (65%):</span>
+                                    <span id="conservative-offer">$0</span>
+                                </div>
+                                <div class="comparison-item">
+                                    <span>Aggressive Offer (75%):</span>
+                                    <span id="aggressive-offer">$0</span>
+                                </div>
+                            </div>
+
+                            <div class="result-breakdown">
+                                <h3>Cost Breakdown</h3>
+                                <div class="breakdown-item">
+                                    <span>After Repair Value (ARV):</span>
+                                    <span id="breakdown-arv">$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item">
+                                    <span>Total Repair Costs:</span>
+                                    <span id="breakdown-repair-costs" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Contingency Buffer:</span>
+                                    <span id="breakdown-contingency" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Closing Costs:</span>
+                                    <span id="breakdown-closing" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Holding Costs:</span>
+                                    <span id="breakdown-holding" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Selling Costs:</span>
+                                    <span id="breakdown-selling" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span>Desired Profit:</span>
+                                    <span id="breakdown-profit" class="negative">-$0</span>
+                                </div>
+                                <div class="breakdown-separator"></div>
+                                <div class="breakdown-item total">
+                                    <span>Maximum Purchase Price:</span>
+                                    <span id="breakdown-max-price">$0</span>
+                                </div>
+                            </div>
+
+                            <div class="profit-analysis">
+                                <h3>Profit Analysis</h3>
+                                <div id="profitAnalysis">
+                                    <div class="profit-item">
+                                        <span>Projected Gross Profit:</span>
+                                        <span id="gross-profit">$0</span>
+                                    </div>
+                                    <div class="profit-item">
+                                        <span>Profit Margin:</span>
+                                        <span id="profit-margin">0%</span>
+                                    </div>
+                                    <div class="profit-item">
+                                        <span>Return on Investment:</span>
+                                        <span id="roi">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 70% Rule Guide -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Understanding the 70% Rule</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>The <strong>70% Rule</strong> is a quick evaluation method for fix-and-flip investments. It states that you should pay no more than 70% of the ARV minus repair costs.</p>
+                            
+                            <h4>Formula:</h4>
+                            <p style="background: var(--surface); padding: 1rem; border-left: 4px solid var(--accent-blue); margin: 1rem 0;">
+                                <strong>Maximum Offer = (ARV × 70%) - Repair Costs</strong>
+                            </p>
+                            
+                            <h4>Why 70%?</h4>
+                            <ul>
+                                <li>Accounts for holding costs, selling costs, and financing</li>
+                                <li>Provides built-in profit margin</li>
+                                <li>Creates buffer for unexpected expenses</li>
+                                <li>Ensures adequate return on investment</li>
+                            </ul>
+                            
+                            <h4>Rule Variations:</h4>
+                            <ul>
+                                <li><strong>65% Rule:</strong> More conservative, higher profit margin</li>
+                                <li><strong>75% Rule:</strong> Competitive markets, lower margins</li>
+                                <li><strong>80% Rule:</strong> Experienced investors only</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Calculators -->
+    <section class="related-calculators bg-surface" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="text-center mb-4">Related Calculators</h2>
+            <div class="grid grid-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>ARV Calculator</h3>
+                        <p>Calculate after repair value using comparable sales analysis.</p>
+                        <a href="arv-calculator.html" class="btn btn-primary">Calculate ARV</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cash Flow Calculator</h3>
+                        <p>Analyze rental income if you decide to hold the property.</p>
+                        <a href="cash-flow-calculator.html" class="btn btn-primary">Calculate Cash Flow</a>
+                    </div>
+                </div>
+                
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h3>Cap Rate Calculator</h3>
+                        <p>Evaluate the property as a long-term investment.</p>
+                        <a href="cap-rate-calculator.html" class="btn btn-primary">Calculate Cap Rate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--text-primary); color: white; padding: 3rem 0 1rem;">
+        <div class="container">
+            <div class="grid grid-4" style="margin-bottom: 2rem;">
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Calculators</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="cap-rate-calculator.html" style="color: #d1d5db; text-decoration: none;">Cap Rate Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="arv-calculator.html" style="color: #d1d5db; text-decoration: none;">ARV Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="70-percent-rule.html" style="color: #d1d5db; text-decoration: none;">70% Rule Calculator</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="cash-flow-calculator.html" style="color: #d1d5db; text-decoration: none;">Cash Flow Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../blog/index.html" style="color: #d1d5db; text-decoration: none;">Investment Guides</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../faq.html" style="color: #d1d5db; text-decoration: none;">FAQ</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../contact.html" style="color: #d1d5db; text-decoration: none;">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;"><a href="../about.html" style="color: #d1d5db; text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/privacy-policy.html" style="color: #d1d5db; text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/terms-of-service.html" style="color: #d1d5db; text-decoration: none;">Terms of Service</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="../legal/disclaimer.html" style="color: #d1d5db; text-decoration: none;">Disclaimer</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 style="color: white; margin-bottom: 1rem;">Connect</h4>
+                    <p style="color: #d1d5db; margin-bottom: 1rem;">Questions about fix & flip investing?</p>
+                    <a href="../contact.html" class="btn btn-primary">Get Help</a>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #374151; padding-top: 1rem; text-align: center;">
+                <p style="color: #9ca3af; margin: 0;">&copy; 2025 CalculateHome.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/calculators.js"></script>
+    <script>
+        function calculate70Rule() {
+            const arv = parseFloat(document.getElementById('arv').value) || 0;
+            const kitchenCost = parseFloat(document.getElementById('kitchenCost').value) || 0;
+            const bathroomCost = parseFloat(document.getElementById('bathroomCost').value) || 0;
+            const flooringCost = parseFloat(document.getElementById('flooringCost').value) || 0;
+            const paintingCost = parseFloat(document.getElementById('paintingCost').value) || 0;
+            const roofingCost = parseFloat(document.getElementById('roofingCost').value) || 0;
+            const hvacCost = parseFloat(document.getElementById('hvacCost').value) || 0;
+            const electricalCost = parseFloat(document.getElementById('electricalCost').value) || 0;
+            const plumbingCost = parseFloat(document.getElementById('plumbingCost').value) || 0;
+            const otherRepairCosts = parseFloat(document.getElementById('otherRepairCosts').value) || 0;
+            const contingencyPercent = parseFloat(document.getElementById('contingencyPercent').value) || 0;
+            const closingCosts = parseFloat(document.getElementById('closingCosts').value) || 0;
+            const holdingCosts = parseFloat(document.getElementById('holdingCosts').value) || 0;
+            const sellingCosts = parseFloat(document.getElementById('sellingCosts').value) || 0;
+            const desiredProfit = parseFloat(document.getElementById('desiredProfit').value) || 0;
+
+            if (arv === 0) {
+                document.getElementById('resultsCard').style.display = 'none';
+                return;
+            }
+
+            // Calculate total repair costs
+            const baseRepairCosts = kitchenCost + bathroomCost + flooringCost + paintingCost + roofingCost + hvacCost + electricalCost + plumbingCost + otherRepairCosts;
+            const contingencyAmount = baseRepairCosts * (contingencyPercent / 100);
+            const totalRepairCosts = baseRepairCosts + contingencyAmount;
+
+            // Calculate maximum purchase price using 70% rule
+            const maxOffer70 = (arv * 0.70) - totalRepairCosts;
+            
+            // Alternative calculations
+            const maxOffer65 = (arv * 0.65) - totalRepairCosts;
+            const maxOffer75 = (arv * 0.75) - totalRepairCosts;
+
+            // Detailed calculation (accounts for all costs)
+            const detailedMaxOffer = arv - totalRepairCosts - closingCosts - holdingCosts - sellingCosts - desiredProfit;
+
+            // Use the more conservative of the two approaches
+            const finalMaxOffer = Math.min(maxOffer70, detailedMaxOffer);
+
+            // Calculate profit analysis
+            const grossProfit = arv - finalMaxOffer - totalRepairCosts - closingCosts - holdingCosts - sellingCosts;
+            const profitMargin = arv > 0 ? (grossProfit / arv) * 100 : 0;
+            const roi = finalMaxOffer > 0 ? (grossProfit / finalMaxOffer) * 100 : 0;
+
+            // Display results
+            document.getElementById('maxOfferResult').textContent = Utils.formatCurrency(finalMaxOffer);
+            document.getElementById('conservative-offer').textContent = Utils.formatCurrency(maxOffer65);
+            document.getElementById('aggressive-offer').textContent = Utils.formatCurrency(maxOffer75);
+            
+            document.getElementById('breakdown-arv').textContent = Utils.formatCurrency(arv);
+            document.getElementById('breakdown-repair-costs').textContent = '-' + Utils.formatCurrency(baseRepairCosts);
+            document.getElementById('breakdown-contingency').textContent = '-' + Utils.formatCurrency(contingencyAmount);
+            document.getElementById('breakdown-closing').textContent = '-' + Utils.formatCurrency(closingCosts);
+            document.getElementById('breakdown-holding').textContent = '-' + Utils.formatCurrency(holdingCosts);
+            document.getElementById('breakdown-selling').textContent = '-' + Utils.formatCurrency(sellingCosts);
+            document.getElementById('breakdown-profit').textContent = '-' + Utils.formatCurrency(desiredProfit);
+            document.getElementById('breakdown-max-price').textContent = Utils.formatCurrency(finalMaxOffer);
+
+            document.getElementById('gross-profit').textContent = Utils.formatCurrency(grossProfit);
+            document.getElementById('profit-margin').textContent = profitMargin.toFixed(1) + '%';
+            document.getElementById('roi').textContent = roi.toFixed(1) + '%';
+
+            document.getElementById('resultsCard').style.display = 'block';
+        }
+
+        // Add event listeners for real-time calculation
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('#seventyRuleForm input');
+            inputs.forEach(input => {
+                input.addEventListener('input', debounce(calculate70Rule, 300));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "siteName": "CalculateHome.com",
+  "siteDescription": "Professional real estate investment calculators for property investors",
+  "siteUrl": "https://calculatehome.com",
+  "adminEmail": "admin@calculatehome.com",
+  "supportEmail": "support@calculatehome.com",
+  
+  "features": {
+    "enableAnalytics": true,
+    "enableFeedback": true,
+    "enableSaveCalculations": true,
+    "enablePrintResults": true,
+    "enableMarketData": true,
+    "enableEmailReports": false
+  },
+  
+  "calculatorDefaults": {
+    "capRate": {
+      "propertyValue": 500000,
+      "annualIncome": 48000,
+      "annualExpenses": 12000
+    },
+    "cashFlow": {
+      "monthlyRent": 2500,
+      "vacancyRate": 8,
+      "propertyTaxes": 6000,
+      "insurance": 1200,
+      "maintenance": 3000,
+      "propertyManagement": 200,
+      "otherExpenses": 150,
+      "mortgagePayment": 1800
+    },
+    "cashOnCash": {
+      "annualCashFlow": 3600,
+      "totalCashInvested": 125000
+    }
+  },
+  
+  "validation": {
+    "propertyValue": {
+      "min": 10000,
+      "max": 10000000
+    },
+    "annualIncome": {
+      "min": 0,
+      "max": 1000000
+    },
+    "annualExpenses": {
+      "min": 0,
+      "max": 500000
+    },
+    "monthlyRent": {
+      "min": 0,
+      "max": 50000
+    },
+    "vacancyRate": {
+      "min": 0,
+      "max": 50
+    },
+    "cashFlow": {
+      "min": -50000,
+      "max": 200000
+    },
+    "totalInvestment": {
+      "min": 1000,
+      "max": 2000000
+    }
+  },
+  
+  "ui": {
+    "debounceDelay": 300,
+    "animationDuration": 200,
+    "notificationDuration": 5000,
+    "autoSaveInterval": 30000
+  },
+  
+  "seo": {
+    "defaultTitle": "Real Estate Investment Calculators | CalculateHome.com",
+    "defaultDescription": "Professional real estate investment calculators for cap rate, cash flow, and ROI analysis. Free tools for property investors.",
+    "keywords": "real estate calculator, cap rate calculator, cash flow calculator, investment property calculator, rental property analysis",
+    "author": "CalculateHome.com",
+    "robots": "index, follow",
+    "canonical": "https://calculatehome.com"
+  },
+  
+  "social": {
+    "twitter": "@calculatehome",
+    "linkedin": "company/calculatehome",
+    "facebook": "calculatehome"
+  },
+  
+  "legal": {
+    "lastUpdated": "2025-01-17",
+    "privacyPolicyUrl": "/legal/privacy-policy.html",
+    "termsOfServiceUrl": "/legal/terms-of-service.html",
+    "disclaimerUrl": "/legal/disclaimer.html",
+    "cookiePolicyUrl": "/legal/cookie-policy.html"
+  }
+}

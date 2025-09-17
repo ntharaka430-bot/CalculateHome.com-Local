@@ -1,0 +1,479 @@
+/* Responsive design system for CalculateHome.com */
+
+/* Breakpoints:
+   - Mobile: 320px - 767px
+   - Tablet: 768px - 1023px  
+   - Desktop: 1024px+
+   - Large Desktop: 1200px+
+*/
+
+/* Base mobile-first approach */
+@media (min-width: 320px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* Small mobile optimizations */
+@media (max-width: 480px) {
+  /* Typography adjustments */
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+  }
+  
+  /* Navigation mobile menu */
+  .navbar {
+    padding: var(--spacing-sm) 0;
+  }
+  
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+  }
+  
+  .mobile-menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-primary);
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+  
+  .navbar-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--background);
+    border-top: 1px solid var(--border-gray);
+    flex-direction: column;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+  
+  .navbar-nav.active {
+    display: flex;
+  }
+  
+  /* Button adjustments */
+  .btn {
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .btn-sm {
+    padding: var(--spacing-sm) var(--spacing-md);
+    width: auto;
+  }
+  
+  /* Calculator mobile layout */
+  .calculator-container {
+    margin: var(--spacing-sm);
+    border-radius: var(--radius-md);
+  }
+  
+  .calculator-header {
+    padding: var(--spacing-md);
+  }
+  
+  .calculator-title {
+    font-size: 1.5rem;
+  }
+  
+  .calculator-body {
+    padding: var(--spacing-md);
+  }
+  
+  .calculator-inputs,
+  .calculator-results {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  /* Form adjustments */
+  .input-field {
+    padding: var(--spacing-md);
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  /* Results mobile layout */
+  .result-item {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .result-value {
+    font-size: 1.25rem;
+  }
+  
+  /* Table responsive */
+  .breakdown-table {
+    font-size: 0.875rem;
+  }
+  
+  .breakdown-table th,
+  .breakdown-table td {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  /* Hide complex tables on mobile, show simplified version */
+  .breakdown-table.complex {
+    display: none;
+  }
+  
+  .breakdown-simple {
+    display: block;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    padding: 0 var(--spacing-md);
+    max-width: 750px;
+  }
+  
+  /* Navigation adjustments */
+  .navbar-nav {
+    display: flex;
+    gap: var(--spacing-md);
+  }
+  
+  .mobile-menu-toggle {
+    display: none;
+  }
+  
+  /* Grid adjustments for tablet */
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Calculator layout for tablet */
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+  
+  .calculator-inputs {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  /* Two-column form layout on tablet */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  /* Results in columns */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    padding: 0 var(--spacing-lg);
+  }
+  
+  /* Full grid layouts */
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Calculator side-by-side layout */
+  .calculator-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  /* Advanced form layouts */
+  .form-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  .form-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  /* Complex tables visible */
+  .breakdown-table.complex {
+    display: table;
+  }
+  
+  .breakdown-simple {
+    display: none;
+  }
+  
+  /* Hover effects for desktop */
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+  }
+  
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Large desktop styles */
+@media (min-width: 1200px) {
+  .container-lg {
+    max-width: 1400px;
+  }
+  
+  /* Three-column calculator layout for very wide screens */
+  .calculator-layout-wide {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  /* Larger typography for big screens */
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+  }
+  
+  .calculator-title {
+    font-size: 2rem;
+  }
+}
+
+/* Ultra-wide screens */
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1600px;
+  }
+  
+  .calculator-layout {
+    gap: var(--spacing-2xl);
+  }
+  
+  .calculator-inputs,
+  .calculator-results {
+    padding: var(--spacing-2xl);
+  }
+}
+
+/* Print styles */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  .navbar,
+  .calculator-actions,
+  .mobile-menu-toggle,
+  .btn {
+    display: none !important;
+  }
+  
+  .calculator-container {
+    box-shadow: none;
+    border: 1px solid var(--border-gray);
+  }
+  
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .page-break {
+    page-break-before: always;
+  }
+  
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+  
+  .result-item {
+    page-break-inside: avoid;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-gray: #000000;
+    --text-secondary: #000000;
+    --surface: #f0f0f0;
+  }
+  
+  .btn {
+    border: 2px solid currentColor;
+  }
+  
+  .input-field {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dark mode support (for future implementation) */
+@media (prefers-color-scheme: dark) {
+  /* Variables would be overridden here for dark theme */
+  /*
+  :root {
+    --background: #1f2937;
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --surface: #374151;
+    --border-gray: #4b5563;
+  }
+  */
+}
+
+/* Touch-specific optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch targets */
+  .btn,
+  .input-field,
+  .navbar-nav a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .card:hover,
+  .btn:hover {
+    transform: none;
+    box-shadow: initial;
+  }
+  
+  /* Larger touch-friendly sliders */
+  .slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Landscape phone optimizations */
+@media (max-height: 500px) and (orientation: landscape) {
+  .calculator-header {
+    padding: var(--spacing-md);
+  }
+  
+  .calculator-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .calculator-body {
+    padding: var(--spacing-md);
+  }
+  
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+/* Loading and offline states */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-gray);
+  border-top: 4px solid var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.offline-message {
+  background-color: var(--warning-yellow);
+  color: white;
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: center;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus-visible:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
